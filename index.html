@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care360 - Prevención de caídas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">De solo detectar caídas a prevenirlas</p>
+        <h1>Care360</h1>
+        <p class="hero-text">
+          Care360 analiza datos diarios del adulto mayor y del hogar para estimar el riesgo de caída
+          antes de que ocurra una emergencia.
+        </p>
+      </div>
+
+      <div class="risk-card">
+        <p class="risk-label">Riesgo actual</p>
+        <h2 id="riskLevel">Bajo</h2>
+        <div class="score-circle">
+          <span id="riskScore">0</span>
+          <small>/100</small>
+        </div>
+      </div>
+    </section>
+
+    <section class="content-grid">
+      <form class="panel" id="riskForm">
+        <h2>Datos medibles del usuario</h2>
+        <p class="section-description">
+          Ajusta los valores para simular cómo Care360 calcula el riesgo preventivo.
+        </p>
+
+        <div class="input-group">
+          <label for="dailySteps">Actividad diaria estimada</label>
+          <input type="range" id="dailySteps" min="500" max="9000" step="100" value="4500" />
+          <span><strong id="dailyStepsValue">4500</strong> pasos/día</span>
+        </div>
+
+        <div class="input-group">
+          <label for="inactivityHours">Horas de inactividad prolongada</label>
+          <input type="range" id="inactivityHours" min="0" max="14" step="1" value="4" />
+          <span><strong id="inactivityHoursValue">4</strong> horas</span>
+        </div>
+
+        <div class="input-group">
+          <label for="nightBathroomVisits">Uso nocturno del baño</label>
+          <input type="range" id="nightBathroomVisits" min="0" max="8" step="1" value="2" />
+          <span><strong id="nightBathroomVisitsValue">2</strong> veces/noche</span>
+        </div>
+
+        <div class="input-group">
+          <label for="nightWakeups">Levantadas nocturnas</label>
+          <input type="range" id="nightWakeups" min="0" max="8" step="1" value="2" />
+          <span><strong id="nightWakeupsValue">2</strong> veces/noche</span>
+        </div>
+
+        <div class="input-group">
+          <label for="homeLighting">Iluminación del hogar</label>
+          <input type="range" id="homeLighting" min="1" max="5" step="1" value="4" />
+          <span><strong id="homeLightingValue">4</strong>/5</span>
+        </div>
+
+        <div class="input-group">
+          <label for="previousFalls">Caídas previas en los últimos 12 meses</label>
+          <input type="range" id="previousFalls" min="0" max="5" step="1" value="0" />
+          <span><strong id="previousFallsValue">0</strong> caídas</span>
+        </div>
+
+        <div class="input-group">
+          <label for="missedMedication">Olvidos de medicación esta semana</label>
+          <input type="range" id="missedMedication" min="0" max="7" step="1" value="1" />
+          <span><strong id="missedMedicationValue">1</strong> olvidos</span>
+        </div>
+
+        <button type="button" id="simulateButton">Analizar riesgo</button>
+      </form>
+
+      <section class="panel results-panel">
+        <h2>Resultado del análisis</h2>
+
+        <div class="status-box" id="statusBox">
+          <h3 id="statusTitle">Rutina estable</h3>
+          <p id="statusMessage">
+            Los datos actuales no muestran señales críticas de riesgo.
+          </p>
+        </div>
+
+        <h3>Factores detectados</h3>
+        <ul id="riskFactors" class="risk-list">
+          <li>Sin factores críticos detectados.</li>
+        </ul>
+
+        <h3>Recomendaciones preventivas</h3>
+        <ul id="recommendations" class="recommendation-list">
+          <li>Mantener seguimiento diario de actividad y rutina.</li>
+        </ul>
+      </section>
+    </section>
+
+    <section class="prototype-note">
+      <h2>About As</h2>
+      <p>
+        No diagnostica médicamente. Su objetivo es demostrar cómo Care360 puede
+        transformar datos cotidianos en un semáforo de riesgo, ayudando a familiares y cuidadores
+        a intervenir antes de una caída.
+      </p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
